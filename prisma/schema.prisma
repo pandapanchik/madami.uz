@@ -1,0 +1,38 @@
+// Prisma sxemasi — MADAMI.UZ
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Konsultatsiya formasidan kelgan so'rovlar
+model Lead {
+  id        Int      @id @default(autoincrement())
+  name      String
+  phone     String
+  country   String
+  createdAt DateTime @default(now())
+}
+
+// Muvaffaqiyat hikoyalari (bosh sahifada ko'rsatiladi)
+model Story {
+  id         Int      @id @default(autoincrement())
+  name       String
+  university String
+  quote      String
+  imageUrl   String   @default("")
+  order      Int      @default(0)
+  createdAt  DateTime @default(now())
+}
+
+// Statistika raqamlari (bosh sahifada ko'rsatiladi)
+model Stat {
+  id    Int    @id @default(autoincrement())
+  key   String @unique
+  value String
+  label String
+  order Int    @default(0)
+}
